@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BiBi GO BiBimBap – Comida Coreana | Buenos Aires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+KR:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:    #D42B2B;
+      --red2:   #FF4444;
+      --cream:  #F5F0E8;
+      --dark:   #0F0D0A;
+      --char:   #1A1612;
+      --gold:   #C9A84C;
+      --white:  #FDFAF5;
+      --muted:  #7A7060;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(15,13,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    /* Animated background: layered gradients + noise */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(212,43,43,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 70%, rgba(201,168,76,0.10) 0%, transparent 60%),
+        linear-gradient(160deg, #0F0D0A 0%, #1A1612 100%);
+      z-index: 0;
+    }
+
+    /* Korean pattern overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: 2px;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title .accent { color: var(--red); }
+    .hero-title .kr {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.35em;
+      display: block;
+      color: var(--gold);
+      letter-spacing: 8px;
+      margin-top: 0.4em;
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 1rem;
+      font-weight: 300;
+      opacity: 0;
+      color: rgba(245,240,232,0.65);
+      letter-spacing: 1px;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn {
+      padding: 0.9rem 2.4rem;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--red2); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(245,240,232,0.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* floating bowl */
+    .hero-bowl {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(8rem, 16vw, 18rem);
+      line-height: 1;
+      opacity: 0;
+      filter: drop-shadow(0 0 60px rgba(212,43,43,0.35));
+      animation: fadeIn 1s 1s forwards, float 6s 1.5s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ── MARQUEE ─────────────────────────────── */
+    .marquee-wrap {
+      background: var(--red);
+      overflow: hidden;
+      padding: 0.8rem 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.85);
+      margin-right: 3rem;
+    }
+    .marquee-track span.dot { color: var(--gold); font-size: 0.5rem; vertical-align: middle; }
+
+    /* ── SECTION BASE ────────────────────────── */
+    section { padding: 7rem 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── ABOUT ───────────────────────────────── */
+    .about {
+      background: var(--char);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-text p {
+      color: rgba(245,240,232,0.65);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .about-text p strong { color: var(--gold); font-weight: 500; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .stat {
+      border-left: 2px solid var(--red);
+      padding-left: 1.2rem;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: linear-gradient(135deg, #1A1612 0%, #221D15 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '비비밥';
+      font-family: 'Noto Serif KR', serif;
+      font-size: 8rem;
+      color: rgba(201,168,76,0.06);
+      position: absolute;
+      top: -1rem;
+      right: -1rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .about-emoji { font-size: 5rem; margin-bottom: 1.5rem; display: block; }
+    .about-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      letter-spacing: 2px;
+    }
+    .about-card p {
+      color: rgba(245,240,232,0.6);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+    .accent-bar {
+      width: 40px;
+      height: 3px;
+      background: var(--red);
+      margin-bottom: 1rem;
+    }
+
+    /* ── MENU ────────────────────────────────── */
+    .menu { background: var(--dark); }
+
+    .menu-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+    }
+    .tab {
+      padding: 0.8rem 1.8rem;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .tab.active { color: var(--white); border-bottom-color: var(--red); }
+    .tab:hover { color: var(--cream); }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5px;
+      background: rgba(245,240,232,0.06);
+    }
+
+    .dish-card {
+      background: var(--char);
+      padding: 2rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .dish-card:hover { background: #221D15; }
+
+    .dish-emoji { font-size: 2.6rem; flex-shrink: 0; line-height: 1; margin-top: 0.2rem; }
+
+    .dish-info { flex: 1; }
+    .dish-name {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .dish-name-kr {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .dish-desc {
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.5);
+      line-height: 1.65;
+    }
+    .dish-tag {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+    .tag-star { background: rgba(201,168,76,0.15); color: var(--gold); }
+    .tag-spicy { background: rgba(212,43,43,0.15); color: var(--red2); }
+    .tag-veg { background: rgba(80,160,80,0.15); color: #7BC97B; }
+
+    /* ── REVIEWS ─────────────────────────────── */
+    .reviews { background: var(--char); overflow: hidden; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .review-card {
+      background: var(--dark);
+      border: 1px solid rgba(245,240,232,0.07);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .review-card:hover {
+      border-color: rgba(201,168,76,0.25);
+      transform: translateY(-4px);
+    }
+    .review-card::before {
+      content: '"';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: var(--red);
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      line-height: 1;
+      opacity: 0.25;
+    }
+
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+    .review-text {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.7);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red) 0%, var(--gold) 100%);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.85rem; font-weight: 500; color: var(--cream); }
+    .review-source { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; }
+
+    .rating-banner {
+      margin-top: 3.5rem;
+      background: linear-gradient(135deg, rgba(212,43,43,0.12) 0%, rgba(201,168,76,0.08) 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .rating-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--white);
+    }
+    .rating-big span { color: var(--gold); font-size: 2.5rem; }
+    .rating-text { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+    .rating-stars { font-size: 1.4rem; color: var(--gold); }
+
+    /* ── HOW TO EAT ──────────────────────────── */
+    .howto { background: var(--dark); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding-top: 1rem;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(212,43,43,0.12);
+      line-height: 1;
+      display: block;
+      margin-bottom: -1rem;
+    }
+    .step-emoji { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+    .step h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .step p {
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.5);
+      line-height: 1.7;
+    }
+
+    /* ── INFO ────────────────────────────────── */
+    .info { background: var(--char); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .info-block { margin-bottom: 2.5rem; }
+    .info-block h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(245,240,232,0.07);
+      font-size: 0.9rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .label { color: var(--muted); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+    .info-row .val { color: var(--cream); text-align: right; }
+    .info-row .open { color: #7BC97B; font-weight: 500; }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, #1A1612 0%, #221D15 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.25s;
+    }
+    .map-placeholder:hover { border-color: rgba(201,168,76,0.4); }
+    .map-pin { font-size: 3rem; }
+    .map-placeholder a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 2px;
+    }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: #080605;
+      padding: 4rem 0 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-brand .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+    .footer-brand .logo span { color: var(--red); }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .footer-note {
+      font-size: 0.72rem;
+      color: rgba(122,112,96,0.5);
+      text-align: right;
+      letter-spacing: 1px;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 0.55; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) translateX(0) rotate(-3deg); }
+      50%       { transform: translateY(calc(-50% - 18px)) translateX(6px) rotate(3deg); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SCROLL REVEAL ───────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1.5rem; }
+      .hero-bowl { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-note { text-align: left; }
+      .rating-banner { gap: 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .steps { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo">BiBi<span>GO</span></a>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#info">Visítanos</a></li>
+    </ul>
+    <a href="#info" class="btn btn-primary" style="font-size:0.72rem;padding:0.6rem 1.4rem;">Ir al local</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bowl">🍲</div>
+    <div class="hero-content">
+      <span class="hero-tag">🇰🇷 Comida Coreana Auténtica · Buenos Aires</span>
+      <h1 class="hero-title">
+        BiBi<span class="accent">GO</span><br>BiBimBap
+        <span class="kr">비비고 비빔밥</span>
+      </h1>
+      <p class="hero-sub">Lavalle 418 · Microcentro · CABA</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">Ver Menú</a>
+        <a href="#resenas" class="btn btn-outline">Leer Reseñas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>BIBIMBAP</span><span class="dot">◆</span>
+      <span>BULGOGI</span><span class="dot">◆</span>
+      <span>KIMCHI</span><span class="dot">◆</span>
+      <span>BANCHAN</span><span class="dot">◆</span>
+      <span>TTEOKBOKKI</span><span class="dot">◆</span>
+      <span>KIMBAP</span><span class="dot">◆</span>
+      <span>JAPCHAE</span><span class="dot">◆</span>
+      <span>DOSIRAK</span><span class="dot">◆</span>
+      <span>BIBIMBAP</span><span class="dot">◆</span>
+      <span>BULGOGI</span><span class="dot">◆</span>
+      <span>KIMCHI</span><span class="dot">◆</span>
+      <span>BANCHAN</span><span class="dot">◆</span>
+      <span>TTEOKBOKKI</span><span class="dot">◆</span>
+      <span>KIMBAP</span><span class="dot">◆</span>
+      <span>JAPCHAE</span><span class="dot">◆</span>
+      <span>DOSIRAK</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- ── NOSOTROS ── -->
+  <section class="about" id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-label">Sobre nosotros</p>
+          <h2 class="section-title">Corea en el<br>corazón de BA</h2>
+          <p>En <strong>BiBi GO BiBimBap</strong> traemos la esencia de la cocina coreana al centro de Buenos Aires. Nuestra especialidad es el <strong>bibimbap</strong> — literalmente «arroz mezclado» — un bowl vibrante de arroz, verduras salteadas, proteínas y la inconfundible salsa gochujang.</p>
+          <p>Con ingredientes frescos, preparados en el momento y un ambiente <strong>clean y moderno</strong>, somos el punto de encuentro ideal para quienes buscan algo distinto en la zona de oficinas del Microcentro.</p>
+          <p>Desde nuestros <strong>dosirak personalizables</strong> hasta el clásico bibimbap en bowl de piedra caliente, cada plato es una invitación a explorar los sabores auténticos de Corea del Sur.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-num">4.5★</div>
+              <div class="stat-label">Rating Google</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Fresco a diario</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Platos clásicos</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">Fast</div>
+              <div class="stat-label">Servicio rápido</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <span class="about-emoji">🥣</span>
+            <div class="accent-bar"></div>
+            <h3>¿Qué es el Bibimbap?</h3>
+            <p><strong style="color:var(--cream)">"Bibim"</strong> = mezclado · <strong style="color:var(--cream)">"Bap"</strong> = arroz. Un bowl con base de arroz blanco cubierto de verduras de temporada, proteína a elección y salsa gochujang. La clave: mezclar todo antes de comer y raspar el arroz crocante del fondo del bowl de piedra caliente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MENÚ ── -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Lo que servimos</p>
+        <h2 class="section-title">Nuestro Menú</h2>
+      </div>
+
+      <div class="menu-tabs reveal">
+        <button class="tab active" onclick="showTab('estrellas')">⭐ Estrellas</button>
+        <button class="tab" onclick="showTab('bowls')">🥣 Bowls</button>
+        <button class="tab" onclick="showTab('extras')">🥢 Extras</button>
+        <button class="tab" onclick="showTab('bebidas')">🧋 Bebidas</button>
+      </div>
+
+      <!-- Estrellas -->
+      <div class="menu-panel active" id="panel-estrellas">
+        <div class="menu-grid">
+          <div class="dish-card">
+            <span class="dish-emoji">🥣</span>
+            <div class="dish-info">
+              <div class="dish-name">BiBimBap Clásico</div>
+              <span class="dish-name-kr">비빔밥</span>
+              <p class="dish-desc">Arroz blanco, verduras salteadas, carne marinada, huevo y salsa gochujang. El alma de nuestra carta.</p>
+              <span class="dish-tag tag-star">⭐ Más pedido</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🍲</span>
+            <div class="dish-info">
+              <div class="dish-name">Dol Sot BiBimBap</div>
+              <span class="dish-name-kr">돌솥 비빔밥</span>
+              <p class="dish-desc">La versión en bowl de piedra volcánica, que llega hirviendo a la mesa. El arroz del fondo queda crujiente y dorado — el mejor bocado.</p>
+              <span class="dish-tag tag-star">⭐ Favorito</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🥩</span>
+            <div class="dish-info">
+              <div class="dish-name">Bulgogi</div>
+              <span class="dish-name-kr">불고기</span>
+              <p class="dish-desc">Carne de vacuno marinada en salsa de soja, azúcar y sésamo. Levemente dulce, increíblemente tierna. Se sirve con arroz y banchan.</p>
+              <span class="dish-tag tag-star">⭐ Estrella</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">📦</span>
+            <div class="dish-info">
+              <div class="dish-name">Dosirak</div>
+              <span class="dish-name-kr">도시락</span>
+              <p class="dish-desc">Box de almuerzo personalizable: elegís base, proteína y toppings. Perfecto para llevar o comer en el local.</p>
+              <span class="dish-tag tag-star">⭐ Ideal para llevar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bowls -->
+      <div class="menu-panel" id="panel-bowls">
+        <div class="menu-grid">
+          <div class="dish-card">
+            <span class="dish-emoji">🥬</span>
+            <div class="dish-info">
+              <div class="dish-name">BiBimBap Vegetariano</div>
+              <span class="dish-name-kr">채식 비빔밥</span>
+              <p class="dish-desc">La versión sin carne con berenjena salteada, hongos, espinaca, zanahorias y tofu marinado. Igual de delicioso.</p>
+              <span class="dish-tag tag-veg">🌿 Vegetariano</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🥗</span>
+            <div class="dish-info">
+              <div class="dish-name">BiBimBap Base Lechuga</div>
+              <span class="dish-name-kr">샐러드 비빔밥</span>
+              <p class="dish-desc">Para quienes prefieren una opción más liviana. La base de lechuga reemplaza al arroz sin perder ningún sabor.</p>
+              <span class="dish-tag tag-veg">🌿 Light</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🍖</span>
+            <div class="dish-info">
+              <div class="dish-name">Jeyuk Bokkeum Bowl</div>
+              <span class="dish-name-kr">제육볶음</span>
+              <p class="dish-desc">Cerdo marinado con salsa gochujang y gochugaru, salteado con vegetales. Dulce, picante y adictivo.</p>
+              <span class="dish-tag tag-spicy">🌶 Picante</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🦑</span>
+            <div class="dish-info">
+              <div class="dish-name">Ojingeo Bokkeum Bowl</div>
+              <span class="dish-name-kr">오징어볶음</span>
+              <p class="dish-desc">Calamares salteados en salsa picante coreana. Un clásico de la cocina casera de Corea.</p>
+              <span class="dish-tag tag-spicy">🌶 Picante</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extras -->
+      <div class="menu-panel" id="panel-extras">
+        <div class="menu-grid">
+          <div class="dish-card">
+            <span class="dish-emoji">🥟</span>
+            <div class="dish-info">
+              <div class="dish-name">Mandu (Dumplings)</div>
+              <span class="dish-name-kr">만두</span>
+              <p class="dish-desc">Empanaditas coreanas al vapor o fritas, rellenas de cerdo y verduras. Perfectas para compartir.</p>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🌮</span>
+            <div class="dish-info">
+              <div class="dish-name">Kimbap</div>
+              <span class="dish-name-kr">김밥</span>
+              <p class="dish-desc">El "sushi coreano": arroz en alga marina con variados rellenos de vegetales cocidos o encurtidos, huevo y carne.</p>
+              <span class="dish-tag tag-star">⭐ Para llevar</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🥬</span>
+            <div class="dish-info">
+              <div class="dish-name">Banchan (Guarniciones)</div>
+              <span class="dish-name-kr">반찬</span>
+              <p class="dish-desc">Platitos de kimchi, verduras encurtidas, algas y otras preparaciones coreanas. Se incluyen con cada plato principal.</p>
+              <span class="dish-tag tag-veg">🎁 Incluido</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🌶️</span>
+            <div class="dish-info">
+              <div class="dish-name">Kimchi Casero</div>
+              <span class="dish-name-kr">김치</span>
+              <p class="dish-desc">Col fermentada con especias, ajo y jengibre. El acompañamiento indispensable de la cocina coreana auténtica.</p>
+              <span class="dish-tag tag-spicy">🌶 Fermentado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bebidas -->
+      <div class="menu-panel" id="panel-bebidas">
+        <div class="menu-grid">
+          <div class="dish-card">
+            <span class="dish-emoji">🍵</span>
+            <div class="dish-info">
+              <div class="dish-name">Té de Cebada Coreano</div>
+              <span class="dish-name-kr">보리차</span>
+              <p class="dish-desc">Sikhye fría o boricha caliente. La bebida tradicional que acompaña cada comida coreana.</p>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🧋</span>
+            <div class="dish-info">
+              <div class="dish-name">Bebidas Coreanas</div>
+              <span class="dish-name-kr">음료</span>
+              <p class="dish-desc">Soda de yuzu, soda de lychee y otras importadas de Corea. Coloridas, refrescantes y distintas.</p>
+              <span class="dish-tag tag-star">⭐ Favoritas</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">🍺</span>
+            <div class="dish-info">
+              <div class="dish-name">Cerveza Coreana</div>
+              <span class="dish-name-kr">맥주</span>
+              <p class="dish-desc">Hite, Cass o Kloud. La cerveza coreana ligera y refrescante, ideal para acompañar los sabores picantes.</p>
+            </div>
+          </div>
+          <div class="dish-card">
+            <span class="dish-emoji">💧</span>
+            <div class="dish-info">
+              <div class="dish-name">Agua / Sin alcohol</div>
+              <span class="dish-name-kr">음료</span>
+              <p class="dish-desc">Agua mineral con o sin gas, jugos y refrescos naturales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CÓMO COMER ── -->
+  <section class="howto">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">La experiencia</p>
+        <h2 class="section-title">Cómo comer<br>tu Bibimbap</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <span class="step-emoji">🥣</span>
+          <h4>Recibí tu Bowl</h4>
+          <p>Tu bibimbap llega con todos los ingredientes ordenados visualmente sobre el arroz — una especie de mosaico comestible.</p>
+        </div>
+        <div class="step">
+          <span class="step-emoji">🌶️</span>
+          <h4>Agregá Gochujang</h4>
+          <p>Sumá la salsa picante de pimiento coreano al gusto. Es la que une todos los sabores y le da la personalidad al plato.</p>
+        </div>
+        <div class="step">
+          <span class="step-emoji">🥢</span>
+          <h4>¡Mezclá Todo!</h4>
+          <p>"Bibim" significa mezclar. Con los palitos o cuchara, revolvé todos los ingredientes hasta que queden integrados.</p>
+        </div>
+        <div class="step">
+          <span class="step-emoji">✨</span>
+          <h4>Raspá el Fondo</h4>
+          <p>En el Dol Sot, el arroz del fondo queda crujiente y dorado — el <em>nurungji</em>. Es el mejor bocado del bowl.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESEÑAS ── -->
+  <section class="reviews" id="resenas">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Lo que dicen</p>
+        <h2 class="section-title">Reseñas de<br>Clientes Reales</h2>
+      </div>
+
+      <div class="reviews-grid reveal">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">El bibimbap es realmente excelente. Ambiente clean y moderno, ideal para el almuerzo de la oficina. Me encantó que podés personalizar tu bowl a gusto.</p>
+          <div class="review-author">
+            <div class="review-avatar">MG</div>
+            <div>
+              <div class="review-name">María G.</div>
+              <div class="review-source">Google · Hace 2 semanas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Uno de los mejores coreanos del Microcentro. El dol sot bibimbap es adictivo — ese arroz crujiente del fondo es lo mejor. El servicio es ágil y amable.</p>
+          <div class="review-author">
+            <div class="review-avatar">JK</div>
+            <div>
+              <div class="review-name">Juan K.</div>
+              <div class="review-source">Google · Hace 1 mes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">Comida coreana auténtica en pleno centro. El banchan que viene con cada plato es un plus enorme. Ideal para salir de la rutina del almuerzo.</p>
+          <div class="review-author">
+            <div class="review-avatar">LR</div>
+            <div>
+              <div class="review-name">Laura R.</div>
+              <div class="review-source">Google · Hace 3 semanas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Perfecto para el almuerzo rápido sin sacrificar calidad. El dosirak para llevar es práctico y abundante. Muy buena propuesta en zona de oficinas.</p>
+          <div class="review-author">
+            <div class="review-avatar">AP</div>
+            <div>
+              <div class="review-name">Andrés P.</div>
+              <div class="review-source">Google · Hace 2 meses</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Me animé a probar comida coreana por primera vez acá. El personal explica muy bien cada plato. El kimbap es increíble. Voy a volver sin dudas.</p>
+          <div class="review-author">
+            <div class="review-avatar">VS</div>
+            <div>
+              <div class="review-name">Valentina S.</div>
+              <div class="review-source">Google · Hace 1 mes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">Muy buena relación precio-calidad para estar en pleno Microcentro. El bulgogi es tiernísimo. Lugar limpio y con mucha onda coreana. ¡Recomendado!</p>
+          <div class="review-author">
+            <div class="review-avatar">FC</div>
+            <div>
+              <div class="review-name">Federico C.</div>
+              <div class="review-source">Google · Hace 3 meses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rating-banner reveal">
+        <div>
+          <div class="rating-big">4.5<span>/ 5</span></div>
+          <div class="rating-text">Rating Promedio</div>
+        </div>
+        <div>
+          <div class="rating-stars">★★★★½</div>
+          <div class="rating-text" style="margin-top:0.5rem;">Google Maps</div>
+        </div>
+        <div>
+          <div class="stat-num" style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);">Lavalle 418</div>
+          <div class="rating-text">Microcentro · CABA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INFO ── -->
+  <section class="info" id="info">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Encontranos</p>
+        <h2 class="section-title">Visitanos</h2>
+      </div>
+
+      <div class="info-grid reveal">
+        <div>
+          <div class="info-block">
+            <h3>📍 Dónde estamos</h3>
+            <div class="info-row">
+              <span class="label">Dirección</span>
+              <span class="val">Lavalle 418, CABA</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Barrio</span>
+              <span class="val">San Nicolás · Microcentro</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Subte</span>
+              <span class="val">Línea B · Florida</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>🕐 Horarios</h3>
+            <div class="info-row">
+              <span class="label">Lunes – Viernes</span>
+              <span class="val open">12:00 – 15:30 / 18:30 – 22:30</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Sábado</span>
+              <span class="val">12:00 – 16:00</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Domingo</span>
+              <span class="val" style="color:var(--muted)">Cerrado</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>💳 Info Útil</h3>
+            <div class="info-row">
+              <span class="label">Reservas</span>
+              <span class="val">Sin reserva · Order al llegar</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Para llevar</span>
+              <span class="val open">Sí, disponible</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Vegano / Vegetariano</span>
+              <span class="val open">Opciones disponibles</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="map-placeholder" onclick="window.open('https://maps.app.goo.gl/iEodp131rWv6qtYA6','_blank')">
+            <span class="map-pin">📍</span>
+            <div>
+              <div style="color:var(--cream);font-size:1rem;margin-bottom:0.5rem;">BiBi GO BiBimBap</div>
+              <div>Lavalle 418 · Buenos Aires</div>
+              <br>
+              <a href="https://maps.app.goo.gl/iEodp131rWv6qtYA6" target="_blank" onclick="event.stopPropagation()">
+                Abrir en Google Maps →
+              </a>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;background:var(--dark);border:1px solid rgba(245,240,232,0.07);padding:1.5rem;">
+            <p style="font-size:0.8rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.8rem;">Seguinos</p>
+            <p style="font-size:0.9rem;color:rgba(245,240,232,0.6);line-height:1.7;">Encontranos en Instagram y Google Maps para las últimas novedades, platos del día y promociones especiales.</p>
+            <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;">
+              <a href="https://maps.app.goo.gl/iEodp131rWv6qtYA6" target="_blank" style="font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:2px;">📍 Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo">BiBi<span>GO</span> BiBimBap</div>
+          <p>비비고 비빔밥 · Comida Coreana Auténtica · Buenos Aires</p>
+          <p style="margin-top:0.3rem;">Lavalle 418, San Nicolás, CABA</p>
+        </div>
+        <div class="footer-note">
+          <p>© 2025 BiBi GO BiBimBap</p>
+          <p style="margin-top:0.3rem;">Cocina Coreana · Buenos Aires</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab switching
+    function showTab(id) {
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+
+</body>
+</html>
